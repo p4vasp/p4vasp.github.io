@@ -6,7 +6,7 @@
 <title>p4vasp — VASP 图形界面 / A graphical user interface for VASP</title>
 <meta name="description" content="p4vasp: a free graphical user interface for VASP — view and edit structures, analyse DOS, bands, convergence, vibrations and STM, build models, and run command-line tools. macOS, Linux and Windows.">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 <script>
   // Remember the chosen language; default to Chinese unless the browser prefers another.
   (function () {
@@ -202,38 +202,77 @@
   <div class="wrap">
     <h2><span lang="zh">安装</span><span lang="en">Install</span></h2>
     <p class="lead">
-      <span lang="zh">macOS、Ubuntu 及其他 Linux（包括 WSL）用同一条安装命令；Windows 有免安装的便携版。</span>
-      <span lang="en">One install command for macOS, Ubuntu and other Linux distributions (WSL too); Windows has a portable build.</span>
+      <span lang="zh">macOS 和 Linux 从源代码安装（同一个安装脚本会自动识别系统）；Windows 有免安装的便携版。</span>
+      <span lang="en">On macOS and Linux, install from source (the same script detects your system); Windows has a portable build.</span>
     </p>
     <div class="install">
       <div class="card">
-        <h3>macOS · Linux · WSL</h3>
-<pre><code>git clone -b p4vasp-py3 https://github.com/p4vasp/p4vasp.git
+        <h3><span class="ico" style="background:#1d2430">⌘</span>macOS</h3>
+        <ul lang="zh">
+          <li>先装 Xcode 命令行工具：<code>xcode-select --install</code></li>
+          <li>再装 <a href="https://brew.sh">Homebrew</a>（安装脚本不会自动装它）</li>
+          <li>Intel 和 Apple 芯片都可以</li>
+        </ul>
+        <ul lang="en">
+          <li>First the Xcode Command Line Tools: <code>xcode-select --install</code></li>
+          <li>Then <a href="https://brew.sh">Homebrew</a> (the script does not install it)</li>
+          <li>Intel and Apple silicon</li>
+        </ul>
+<pre><code>git clone https://github.com/p4vasp/p4vasp.git
 cd p4vasp
 bash install/install.sh
-source ~/.zshrc        <span class="c"># bash: source ~/.bashrc</span>
+source ~/.zshrc
 p4v POSCAR
 
-<span class="c"># optional: ASE, pymatgen, RDKit for models and tools</span>
+<span class="c"># optional: ASE, pymatgen</span>
 bash install/install-science.sh</code></pre>
       </div>
       <div class="card">
-        <h3>Windows</h3>
+        <h3><span class="ico" style="background:#e95420">🐧</span>Linux · WSL</h3>
+        <ul lang="zh">
+          <li>Ubuntu、Debian 及衍生版：脚本用 apt 自动安装依赖</li>
+          <li>其他发行版：先用自己的包管理器装好编译器、SWIG、GTK3/PyGObject、NumPy、PyOpenGL 等，脚本会提示缺少什么</li>
+          <li>WSL 需要能显示图形界面（WSLg 或 X11）</li>
+        </ul>
+        <ul lang="en">
+          <li>Ubuntu, Debian and derivatives: the script installs dependencies with apt</li>
+          <li>Other distributions: first install a compiler, SWIG, GTK3/PyGObject, NumPy, PyOpenGL etc.; the script reports what is missing</li>
+          <li>WSL needs a working display (WSLg or X11)</li>
+        </ul>
+<pre><code>git clone https://github.com/p4vasp/p4vasp.git
+cd p4vasp
+bash install/install.sh
+<span class="c"># zsh users: source ~/.zshrc</span>
+source ~/.bashrc
+p4v POSCAR
+
+<span class="c"># optional: ASE, pymatgen</span>
+bash install/install-science.sh</code></pre>
+      </div>
+      <div class="card">
+        <h3><span class="ico" style="background:#0078d4">⊞</span>Windows</h3>
         <ul lang="zh">
           <li>从 <a href="https://github.com/p4vasp/p4vasp/releases">GitHub Releases</a> 下载便携版 ZIP</li>
           <li>解压整个文件夹，双击 <code>p4vasp.exe</code></li>
           <li>不需要另装 Python、GTK 或 MSYS2；ASE、RDKit、pymatgen 已内置</li>
           <li>命令行工具用 <code>p4vasp-console.exe</code> 代替 <code>p4v</code></li>
+          <li>程序未签名：如果 Windows 提示，点“更多信息 → 仍要运行”</li>
         </ul>
         <ul lang="en">
           <li>Download the portable ZIP from <a href="https://github.com/p4vasp/p4vasp/releases">GitHub Releases</a></li>
           <li>Unzip the whole folder and double-click <code>p4vasp.exe</code></li>
           <li>No separate Python, GTK or MSYS2; ASE, RDKit and pymatgen are included</li>
           <li>For the command-line tools use <code>p4vasp-console.exe</code> in place of <code>p4v</code></li>
+          <li>Not code-signed: if Windows warns, choose “More info → Run anyway”</li>
         </ul>
-<pre><code>p4vasp-console.exe energy C:\path\to\calcs</code></pre>
+<pre><code>cd C:\calcs
+p4vasp-console.exe energy</code></pre>
       </div>
     </div>
+    <p class="note">
+      <span lang="zh">更新：在 p4vasp 目录里运行 <code>git pull</code>，再运行 <code>bash install/install.sh --build-only</code> 重新编译。</span>
+      <span lang="en">To update: run <code>git pull</code> in the p4vasp folder, then <code>bash install/install.sh --build-only</code> to rebuild.</span>
+    </p>
   </div>
 </section>
 

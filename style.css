@@ -125,10 +125,15 @@ pre {
   overflow-x: auto; font-size: .9rem; line-height: 1.55; margin: 10px 0 0;
 }
 pre .c { color: #7f8ea3; }
-.install { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.install .card { display: flex; flex-direction: column; }
+.install .card { padding: 18px 16px; }
+.install .card pre { margin-top: auto; font-size: .8rem; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.install .card ul { margin-bottom: 14px; }
+p.note { color: var(--muted); margin: 18px 0 0; font-size: .95rem; }
 /* grid items may shrink below their longest code line; the <pre> scrolls instead */
 .install > *, .grid > *, .split > * { min-width: 0; }
-@media (max-width: 860px) { .install { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .install { grid-template-columns: 1fr; } }
 
 .qr { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 .qr .card { text-align: center; }
