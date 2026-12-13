@@ -56,9 +56,20 @@ header.top .wrap { display: flex; align-items: center; gap: 18px; height: 60px; 
 nav.links { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
 nav.links a { color: var(--muted); font-size: .95rem; }
 nav.links a:hover { color: var(--text); text-decoration: none; }
-.lang-btn {
-  border: 1px solid var(--line); background: var(--card); color: var(--text);
-  border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: .9rem;
+.lang-switch {
+  display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); padding: 3px; gap: 2px; flex: none;
+}
+.lang-switch button {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  padding: 5px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600;
+}
+.lang-switch button.on { background: var(--accent); color: #fff; }
+.lang-switch button:not(.on):hover { color: var(--text); }
+@media (max-width: 720px) {
+  header.top .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  nav.links { order: 3; width: 100%; margin-left: 0; gap: 14px; }
+  .lang-switch { margin-left: auto; }
 }
 
 .hero { padding: 64px 0 32px; text-align: center; }

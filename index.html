@@ -29,9 +29,10 @@
       <a href="#community"><span lang="zh">交流</span><span lang="en">Community</span></a>
       <a href="https://github.com/p4vasp/p4vasp">GitHub</a>
     </nav>
-    <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language">
-      <span lang="zh">English</span><span lang="en">中文</span>
-    </button>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+      <button type="button" data-set-lang="zh">中文</button>
+      <button type="button" data-set-lang="en">English</button>
+    </div>
   </div>
 </header>
 
@@ -299,13 +300,23 @@ p4v energy . --json                <span class="c"># JSON for scripts and AI ass
 </footer>
 
 <script>
-  document.getElementById('lang-btn').addEventListener('click', function () {
+  // 中文 | English switch: the active half is highlighted; the choice is remembered.
+  function setLang(lang, save) {
     var root = document.documentElement;
-    var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    root.setAttribute('data-lang', next);
-    root.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
-    localStorage.setItem('p4v-lang', next);
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    document.title = lang === 'zh' ? 'p4vasp — VASP 图形界面' : 'p4vasp — A graphical user interface for VASP';
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      var on = b.dataset.setLang === lang;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (save) localStorage.setItem('p4v-lang', lang);
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.setLang, true); });
   });
+  setLang(document.documentElement.getAttribute('data-lang'), false);
   document.querySelectorAll('.shot-switch button').forEach(function (button) {
     button.addEventListener('click', function () {
       var img = document.getElementById('shot');
