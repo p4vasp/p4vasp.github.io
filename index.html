@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>p4vasp — VASP 图形界面 / A graphical user interface for VASP</title>
+<meta name="description" content="p4vasp: a free graphical user interface for VASP — view and edit structures, analyse DOS, bands, convergence, vibrations and STM, build models, and run command-line tools. macOS, Linux and Windows.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Remember the chosen language; default to Chinese unless the browser prefers another.
+  (function () {
+    var saved = localStorage.getItem('p4v-lang');
+    var lang = saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    document.documentElement.setAttribute('data-lang', lang);
+  })();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.svg" alt="">p4vasp</a>
+    <nav class="links">
+      <a href="#features"><span lang="zh">功能</span><span lang="en">Features</span></a>
+      <a href="#install"><span lang="zh">安装</span><span lang="en">Install</span></a>
+      <a href="#cli"><span lang="zh">命令行</span><span lang="en">Command line</span></a>
+      <a href="#tutorials"><span lang="zh">教程</span><span lang="en">Tutorials</span></a>
+      <a href="#community"><span lang="zh">交流</span><span lang="en">Community</span></a>
+      <a href="https://github.com/p4vasp/p4vasp">GitHub</a>
+    </nav>
+    <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language">
+      <span lang="zh">English</span><span lang="en">中文</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>p4vasp</h1>
+  <p class="tag">
+    <span lang="zh">免费开源的 VASP 图形界面：查看和编辑结构、分析计算结果、搭建模型，并提供一整套命令行工具。</span>
+    <span lang="en">A free, open-source graphical user interface for VASP: view and edit structures, analyse results, build models, and use a full set of command-line tools.</span>
+  </p>
+  <div class="badges">
+    <span class="badge">v1.0.6</span>
+    <span class="badge">Python 3 · GTK 3</span>
+    <span class="badge">macOS · Linux · WSL · Windows</span>
+    <span class="badge">GPL v2</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#install"><span lang="zh">安装 p4vasp</span><span lang="en">Install p4vasp</span></a>
+    <a class="btn" href="https://github.com/p4vasp/p4vasp/releases"><span lang="zh">下载 Windows 版</span><span lang="en">Windows download</span></a>
+    <a class="btn" href="https://github.com/p4vasp/p4vasp"><span lang="zh">源代码</span><span lang="en">Source code</span></a>
+  </div>
+
+  <div class="shot"><img id="shot" src="img/main.webp" width="1280" height="800"
+       alt="p4vasp main window with a Cu(111) slab and an adsorbed CO molecule"></div>
+  <div class="shot-switch" role="tablist">
+    <button class="on" data-src="img/main.webp" data-alt="p4vasp main window with a Cu(111) slab and CO"><span lang="zh">结构</span><span lang="en">Structure</span></button>
+    <button data-src="img/analysis.webp" data-alt="Analysis page with grouped tool cards"><span lang="zh">分析</span><span lang="en">Analysis</span></button>
+    <button data-src="img/energy.webp" data-alt="Energy convergence plot"><span lang="zh">能量收敛</span><span lang="en">Energy convergence</span></button>
+    <button data-src="img/help.webp" data-alt="Help page with mouse, keyboard and commands"><span lang="zh">帮助页</span><span lang="en">Help page</span></button>
+    <button data-src="img/main-dark-pink.webp" data-alt="Dark mode with pink accent color"><span lang="zh">深色 + 粉色</span><span lang="en">Dark + pink</span></button>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2><span lang="zh">功能</span><span lang="en">Features</span></h2>
+    <p class="lead">
+      <span lang="zh">p4vasp 最初由 Orest Dubay 开发。p4vasp-py3 将它移植到 Python 3 和 GTK 3，并持续维护和增加新功能。</span>
+      <span lang="en">p4vasp was created by Orest Dubay. p4vasp-py3 ports it to Python 3 and GTK 3 and keeps maintaining and extending it.</span>
+    </p>
+    <div class="grid">
+
+      <div class="card">
+        <h3><span class="ico" style="background:#7b5cf0">◆</span><span lang="zh">结构查看与编辑</span><span lang="en">View and edit structures</span></h3>
+        <ul lang="zh">
+          <li>打开 POSCAR、CONTCAR、vasprun.xml、OUTCAR、XDATCAR，拖到窗口即可</li>
+          <li>通过 ASE 读取 XYZ、CIF、PDB、MOL/SDF、XSF 等格式</li>
+          <li>3D 视图：旋转、缩放、平移、晶胞重复</li>
+          <li>选择、移动、旋转原子，设置 selective dynamics（固定原子显示 ×）</li>
+          <li>测量距离、角度和二面角；播放 XDATCAR 轨迹</li>
+          <li>按当前视角导出 PNG（可透明）、PS/EPS/PDF/SVG</li>
+        </ul>
+        <ul lang="en">
+          <li>Open POSCAR, CONTCAR, vasprun.xml, OUTCAR, XDATCAR — or drop them on the window</li>
+          <li>XYZ, CIF, PDB, MOL/SDF, XSF and more through ASE</li>
+          <li>3D view: rotate, zoom, pan, repeat the cell</li>
+          <li>Select, move and rotate atoms; set selective dynamics (fixed atoms marked ×)</li>
+          <li>Measure distances, angles and dihedrals; play XDATCAR trajectories</li>
+          <li>Export the current view as PNG (transparent too), PS/EPS/PDF/SVG</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico" style="background:#e5486b">▲</span><span lang="zh">结果分析</span><span lang="en">Analysis</span></h3>
+        <ul lang="zh">
+          <li>DOS + 能带、局域 DOS（选原子、轨道、自旋）、d 带中心</li>
+          <li>局域势（功函数）、介电函数</li>
+          <li>能量、力、选定原子受力的收敛曲线</li>
+          <li>振动频率与模式动画、热力学校正；声子色散；VAC</li>
+          <li>STM 图像；k 点路径查看</li>
+          <li>Analysis 页面直接提示计算目录里有没有所需文件</li>
+        </ul>
+        <ul lang="en">
+          <li>DOS + bands, local DOS (atoms, orbitals, spin), d-band center</li>
+          <li>Local potential (work function), dielectric function</li>
+          <li>Energy, force and selected-atom force convergence</li>
+          <li>Vibrations with mode animation and thermochemistry; phonon dispersion; VAC</li>
+          <li>STM images; k-point path viewer</li>
+          <li>The Analysis page shows which input files the folder has</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico" style="background:#3b82f6">⬢</span><span lang="zh">建模</span><span lang="en">Build models</span></h3>
+        <ul lang="zh">
+          <li>单原子、气相分子（本地分子库，SMILES 生成）</li>
+          <li>体相：ASE 晶型原型，或从 Materials Project 导入</li>
+          <li>表面：任意晶面、真空层、底层固定</li>
+          <li>吸附结构与 NEB 插值</li>
+          <li>INCAR 生成；用本地赝势库写 POTCAR</li>
+        </ul>
+        <ul lang="en">
+          <li>Single atoms, gas-phase molecules (local library, from SMILES)</li>
+          <li>Bulk crystals from ASE prototypes or the Materials Project</li>
+          <li>Surfaces: any (h k l), vacuum, fixed bottom layers</li>
+          <li>Adsorption structures and NEB images</li>
+          <li>INCAR generator; POTCAR from your local pseudopotential library</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico" style="background:#14a37f">›_</span><span lang="zh">命令行工具</span><span lang="en">Command-line tools</span></h3>
+        <ul lang="zh">
+          <li>批量汇总能量和受力：<code>p4v energy</code></li>
+          <li>提取结构、力最小的一步、重建输入文件</li>
+          <li>超胞、去掉 selective dynamics、按 z 排序</li>
+          <li>无界面 DOS 分析、体相生成、结构出图</li>
+          <li>加 <code>--json</code> 输出，方便脚本和 AI 助手调用</li>
+        </ul>
+        <ul lang="en">
+          <li>Energies and forces of many runs at once: <code>p4v energy</code></li>
+          <li>Extract structures, the lowest-force step, rebuild inputs</li>
+          <li>Supercells, remove selective dynamics, sort by z</li>
+          <li>DOS analysis, bulk building and pictures without the window</li>
+          <li><code>--json</code> output for scripts and AI assistants</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico" style="background:#f59e0b">✦</span><span lang="zh">现代界面</span><span lang="en">Modern interface</span></h3>
+        <ul lang="zh">
+          <li>浅色、深色或跟随系统</li>
+          <li>六种强调色：蓝、粉、紫、绿、橙、青</li>
+          <li>流畅的 3D 视图，清晰的图标和曲线</li>
+          <li>侧栏 Help 页：鼠标、键盘和全部命令，一键复制</li>
+        </ul>
+        <ul lang="en">
+          <li>Light, dark or follow the system</li>
+          <li>Six accent colors: blue, pink, purple, green, orange, teal</li>
+          <li>Smooth 3D view, crisp icons and plots</li>
+          <li>Help page: mouse, keyboard and every command, with Copy buttons</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ico" style="background:#c04fd6">◎</span><span lang="zh">AI chat 摘要</span><span lang="en">AI chat summary</span></h3>
+        <ul lang="zh">
+          <li>一键生成当前体系的文字摘要</li>
+          <li>复制后粘贴到 ChatGPT、Claude 等对话中提问</li>
+          <li>不联网、不上传任何数据</li>
+        </ul>
+        <ul lang="en">
+          <li>A text summary of the current system in one click</li>
+          <li>Copy it into ChatGPT, Claude or another chat</li>
+          <li>Nothing is uploaded</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="analysis">
+  <div class="wrap split">
+    <div>
+      <h2><span lang="zh">所有分析，一页找到</span><span lang="en">Every analysis on one page</span></h2>
+      <p class="lead">
+        <span lang="zh">点左侧 Analysis，所有分析工具按类别排列成卡片：电子结构、收敛、振动与动力学、STM。每张卡片说明它读取什么文件，并提示当前目录是否已有，例如“✓ vasprun.xml found”或“Needs LOCPOT”。</span>
+        <span lang="en">Click Analysis in the sidebar: every tool as a card, grouped into electronic structure, convergence, vibrations and dynamics, and STM. Each card says which file it reads and whether the folder has it — “✓ vasprun.xml found” or “Needs LOCPOT”.</span>
+      </p>
+    </div>
+    <img src="img/analysis.webp" width="1280" height="800" loading="lazy" alt="Analysis page">
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2><span lang="zh">安装</span><span lang="en">Install</span></h2>
+    <p class="lead">
+      <span lang="zh">macOS、Ubuntu 及其他 Linux（包括 WSL）用同一条安装命令；Windows 有免安装的便携版。</span>
+      <span lang="en">One install command for macOS, Ubuntu and other Linux distributions (WSL too); Windows has a portable build.</span>
+    </p>
+    <div class="install">
+      <div class="card">
+        <h3>macOS · Linux · WSL</h3>
+<pre><code>git clone -b p4vasp-py3 https://github.com/p4vasp/p4vasp.git
+cd p4vasp
+bash install/install.sh
+source ~/.zshrc        <span class="c"># bash: source ~/.bashrc</span>
+p4v POSCAR
+
+<span class="c"># optional: ASE, pymatgen, RDKit for models and tools</span>
+bash install/install-science.sh</code></pre>
+      </div>
+      <div class="card">
+        <h3>Windows</h3>
+        <ul lang="zh">
+          <li>从 <a href="https://github.com/p4vasp/p4vasp/releases">GitHub Releases</a> 下载便携版 ZIP</li>
+          <li>解压整个文件夹，双击 <code>p4vasp.exe</code></li>
+          <li>不需要另装 Python、GTK 或 MSYS2；ASE、RDKit、pymatgen 已内置</li>
+          <li>命令行工具用 <code>p4vasp-console.exe</code> 代替 <code>p4v</code></li>
+        </ul>
+        <ul lang="en">
+          <li>Download the portable ZIP from <a href="https://github.com/p4vasp/p4vasp/releases">GitHub Releases</a></li>
+          <li>Unzip the whole folder and double-click <code>p4vasp.exe</code></li>
+          <li>No separate Python, GTK or MSYS2; ASE, RDKit and pymatgen are included</li>
+          <li>For the command-line tools use <code>p4vasp-console.exe</code> in place of <code>p4v</code></li>
+        </ul>
+<pre><code>p4vasp-console.exe energy C:\path\to\calcs</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cli">
+  <div class="wrap">
+    <h2><span lang="zh">命令行</span><span lang="en">Command line</span></h2>
+    <p class="lead">
+      <span lang="zh">在计算目录里直接运行，不用打开窗口。每个命令都可以加 <code>--help</code>。</span>
+      <span lang="en">Run them in a calculation folder, no window needed. Add <code>--help</code> to any command.</span>
+    </p>
+<pre><code>p4v tools                          <span class="c"># list all tools</span>
+p4v energy                         <span class="c"># energy / force table of every run below this folder</span>
+p4v energy 01 02 --csv e.csv       <span class="c"># selected folders, saved as CSV</span>
+p4v structure .                    <span class="c"># last ionic step → POSCAR_final</span>
+p4v minforce .                     <span class="c"># step with the lowest maximal force → POSCAR_minforce</span>
+p4v extract .                      <span class="c"># rebuild POSCAR, INCAR, KPOINTS from vasprun.xml</span>
+p4v supercell CONTCAR 2 2 1        <span class="c"># supercell, keeping species blocks and F flags</span>
+p4v unselect CONTCAR               <span class="c"># remove selective dynamics</span>
+p4v sortz CONTCAR                  <span class="c"># sort atoms by z within each element</span>
+p4v pp Cu O H                      <span class="c"># write POTCAR from your local library</span>
+p4v POSCAR -o top.png --view top   <span class="c"># picture of the structure</span>
+p4v energy . --json                <span class="c"># JSON for scripts and AI assistants</span></code></pre>
+  </div>
+</section>
+
+<section id="tutorials">
+  <div class="wrap">
+    <h2><span lang="zh">使用教程</span><span lang="en">Tutorials</span></h2>
+    <p class="lead">
+      <span lang="zh">详细教程在大师兄的网站上（两个地址内容相同，国内用户可选 .cn）。程序里也可以点左侧 Help，或菜单栏的“使用教程”。</span>
+      <span lang="en">Step-by-step tutorials (in Chinese) are on the author's website; both addresses have the same content. In the program, see the Help page or the 使用教程 menu.</span>
+    </p>
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn primary" href="https://www.bigbrosci.com">www.bigbrosci.com</a>
+      <a class="btn" href="https://www.bigbrosci.cn">www.bigbrosci.cn <span lang="zh">（国内访问）</span><span lang="en">(China)</span></a>
+      <a class="btn" href="https://github.com/p4vasp/p4vasp/blob/p4vasp-py3/CHANGELOG.md"><span lang="zh">版本记录</span><span lang="en">Changelog</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <h2><span lang="zh">交流与支持</span><span lang="en">Community</span></h2>
+    <p class="lead">
+      <span lang="zh">问题、建议和使用经验，欢迎来群里交流。</span>
+      <span lang="en">Questions, suggestions and experience — join the groups (Chinese).</span>
+    </p>
+    <div class="qr">
+      <div class="card"><h3 style="justify-content:center">微信公众号</h3><img src="img/public-account.png" alt="WeChat official account QR code"><div class="num"><span lang="zh">扫码关注</span><span lang="en">Scan to follow</span></div></div>
+      <div class="card"><h3 style="justify-content:center">p4vasp QQ 群</h3><img src="img/qq-p4vasp.png" alt="p4vasp QQ group QR code"><div class="num">1131610080</div></div>
+      <div class="card"><h3 style="justify-content:center">大师兄科研群-V</h3><img src="img/qq-v.png" alt="QQ group V QR code"><div class="num">QQ 1012023869</div></div>
+      <div class="card"><h3 style="justify-content:center"><span lang="zh">微信</span><span lang="en">WeChat</span></h3><img src="img/wechat.png" alt="WeChat QR code"><div class="num">BigBroSci</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span lang="zh">原始 p4vasp：Copyright © 2003, 2004 Orest Dubay（<a href="http://www.p4vasp.at">p4vasp.at</a>）。</span><span lang="en">Original p4vasp: Copyright © 2003, 2004 Orest Dubay (<a href="http://www.p4vasp.at">p4vasp.at</a>).</span></p>
+    <p><span lang="zh">Python 3 移植：Bigbrosci 与 Whitehare2023。p4vasp-py3 由 Bigbrosci 维护和继续开发。</span><span lang="en">Python 3 port: Bigbrosci and Whitehare2023. p4vasp-py3 is maintained and developed by Bigbrosci.</span></p>
+    <p><span lang="zh">以 GNU GPL v2 发布，不提供任何担保。</span><span lang="en">Distributed under the GNU GPL v2, without any warranty.</span> · <a href="https://github.com/p4vasp/p4vasp">github.com/p4vasp/p4vasp</a></p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('lang-btn').addEventListener('click', function () {
+    var root = document.documentElement;
+    var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    root.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
+    localStorage.setItem('p4v-lang', next);
+  });
+  document.querySelectorAll('.shot-switch button').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var img = document.getElementById('shot');
+      img.src = button.dataset.src;
+      img.alt = button.dataset.alt;
+      document.querySelectorAll('.shot-switch button').forEach(function (b) { b.classList.toggle('on', b === button); });
+    });
+  });
+</script>
+</body>
+</html>
