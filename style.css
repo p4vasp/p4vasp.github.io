@@ -34,7 +34,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 /* language switch: <html data-lang="zh|en"> shows the matching spans */
@@ -126,11 +126,13 @@ pre {
 }
 pre .c { color: #7f8ea3; }
 .install { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* grid items may shrink below their longest code line; the <pre> scrolls instead */
+.install > *, .grid > *, .split > * { min-width: 0; }
 @media (max-width: 860px) { .install { grid-template-columns: 1fr; } }
 
 .qr { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 .qr .card { text-align: center; }
-.qr img { width: 180px; height: 180px; object-fit: contain; margin: 10px auto; border-radius: 8px; background: #fff; }
+.qr img { width: 100%; max-width: 180px; height: auto; aspect-ratio: 1; object-fit: contain; margin: 10px auto; border-radius: 8px; background: #fff; }
 .qr .num { font-family: ui-monospace, Menlo, monospace; color: var(--muted); }
 
 footer { border-top: 1px solid var(--line); padding: 30px 0 46px; color: var(--muted); font-size: .9rem; }
