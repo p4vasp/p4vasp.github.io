@@ -255,18 +255,20 @@ bash install/install-science.sh</code></pre>
           <li>从 <a href="https://github.com/p4vasp/p4vasp/releases">GitHub Releases</a> 下载便携版 ZIP</li>
           <li>解压整个文件夹，双击 <code>p4vasp.exe</code></li>
           <li>不需要另装 Python、GTK 或 MSYS2；ASE、RDKit、pymatgen 已内置</li>
-          <li>命令行工具用 <code>p4vasp-console.exe</code> 代替 <code>p4v</code></li>
+          <li>命令行程序是 <code>p4v.exe</code>（1.0.7 起；更早的版本为 <code>p4vasp-console.exe</code>）</li>
+          <li>可选：把 p4vasp 文件夹加入用户 PATH（步骤见包内 <code>README.txt</code>），之后在任意文件夹直接输入 <code>p4v</code></li>
           <li>程序未签名：如果 Windows 提示，点“更多信息 → 仍要运行”</li>
         </ul>
         <ul lang="en">
           <li>Download the portable ZIP from <a href="https://github.com/p4vasp/p4vasp/releases">GitHub Releases</a></li>
           <li>Unzip the whole folder and double-click <code>p4vasp.exe</code></li>
           <li>No separate Python, GTK or MSYS2; ASE, RDKit and pymatgen are included</li>
-          <li>For the command-line tools use <code>p4vasp-console.exe</code> in place of <code>p4v</code></li>
+          <li>The command-line program is <code>p4v.exe</code> (1.0.7 and newer; older builds call it <code>p4vasp-console.exe</code>)</li>
+          <li>Optional: add the p4vasp folder to your user PATH (steps in the package <code>README.txt</code>), then type <code>p4v</code> in any folder</li>
           <li>Not code-signed: if Windows warns, choose “More info → Run anyway”</li>
         </ul>
 <pre><code>cd C:\calcs
-p4vasp-console.exe energy</code></pre>
+p4v energy</code></pre>
       </div>
     </div>
     <p class="note">
