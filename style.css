@@ -55,6 +55,13 @@ header.top .wrap { display: flex; align-items: center; gap: 18px; height: 60px; 
 nav.links { display: flex; gap: 18px; margin-inline-start: auto; flex-wrap: wrap; }
 nav.links a { color: var(--muted); font-size: .95rem; }
 nav.links a:hover { color: var(--text); text-decoration: none; }
+.gh-button {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem;
+  background: #1d2430; color: #fff;
+}
+.gh-button:hover { text-decoration: none; filter: brightness(1.25); }
+@media (prefers-color-scheme: dark) { .gh-button, .btn.dark { background: #f0f3f7; color: #12151b; border-color: #f0f3f7; } }
 .lang-select {
   display: inline-flex; align-items: center; gap: 6px; flex: none;
   border: 1px solid var(--line); border-radius: 999px; background: var(--card);
@@ -70,7 +77,7 @@ nav.links a:hover { color: var(--text); text-decoration: none; }
 @media (max-width: 720px) {
   header.top .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
   nav.links { order: 3; width: 100%; margin-inline-start: 0; gap: 14px; }
-  .lang-select { margin-inline-start: auto; }
+  .gh-button { margin-inline-start: auto; }
 }
 
 .hero { padding: 64px 0 32px; text-align: center; }
@@ -87,6 +94,8 @@ nav.links a:hover { color: var(--text); text-decoration: none; }
   border: 1px solid var(--line); background: var(--card); color: var(--text);
 }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.dark { background: #1d2430; border-color: #1d2430; color: #fff; }
+.btn .gh { vertical-align: -3px; margin-inline-end: 8px; }
 .btn:hover { text-decoration: none; filter: brightness(1.05); }
 
 .shot {
